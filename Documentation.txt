@@ -1,0 +1,19 @@
+
+Chatbot Code Overview
+
+ChatbotCreation.py is a command-line chatbot that sends questions to Groq's API and prints the model's response.
+
+How it works:
+1. The program reads the GROQ_API_KEY environment variable. If it is missing, it displays setup instructions and skips the API request.
+2. It creates an OpenAI-compatible client configured to use Groq.
+3. For each question, it requests a response from the openai/gpt-oss-120b model. The system prompt asks for a helpful answer in two sentences.
+4. It prints the answer and a separator.
+5. The program keeps asking questions until the user types quit (case-insensitive).
+6. If Groq rejects the key with an authentication error, the program displays a message explaining how to resolve it.
+
+To run in PowerShell, set your actual Groq key in the current terminal session, then start the script:
+
+$env:GROQ_API_KEY="your-actual-groq-key"
+python ChatbotCreation.py
+
+The value shown above is a placeholder, not a working key. Keep your real API key private. The script reads the environment variable; it does not automatically load a .env file.
