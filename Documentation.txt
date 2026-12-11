@@ -1,19 +1,236 @@
+# SkillMe Internship – Generative AI Projects
 
-Chatbot Code Overview
+## Project Overview
 
-ChatbotCreation.py is a command-line chatbot that sends questions to Groq's API and prints the model's response.
+This repository contains hands-on Generative AI projects developed as part of the SkillMe Generative AI Internship.
 
-How it works:
-1. The program reads the GROQ_API_KEY environment variable. If it is missing, it displays setup instructions and skips the API request.
-2. It creates an OpenAI-compatible client configured to use Groq.
-3. For each question, it requests a response from the openai/gpt-oss-120b model. The system prompt asks for a helpful answer in two sentences.
-4. It prints the answer and a separator.
-5. The program keeps asking questions until the user types quit (case-insensitive).
-6. If Groq rejects the key with an authentication error, the program displays a message explaining how to resolve it.
+The projects explore Large Language Models (LLMs), prompt engineering, API integration, document processing, Retrieval-Augmented Generation (RAG), and vector databases.
 
-To run in PowerShell, set your actual Groq key in the current terminal session, then start the script:
+## Repository Structure
 
-$env:GROQ_API_KEY="your-actual-groq-key"
+```text
+SkillMe-Internship-GenAI/
+│
+├── ChatbotCreation.py
+├── prompts.py
+├── Rag.py
+├── Documentation.txt
+├── requirements.txt
+├── README.md
+│
+├── files/
+│   └── TXT knowledge documents
+│
+└── .gitignore
+```
+
+## 1. Chatbot Application
+
+**File:** `ChatbotCreation.py`
+
+### Description
+
+An interactive command-line chatbot powered by Groq's API and an OpenAI-compatible Python client.
+
+### Features
+
+- Accepts questions from users.
+- Generates responses using an LLM.
+- Uses reusable system prompts.
+- Maintains a basic question-and-answer history during execution.
+- Generates quizzes based on user-selected topics.
+- Evaluates user-submitted quiz answers.
+- Handles API authentication errors.
+
+### Technologies
+
+- Python
+- Groq API
+- OpenAI Python SDK
+- Python-dotenv
+
+### Available Commands
+
+| Command | Description |
+|---|---|
+| question | Ask the chatbot a question |
+| history | Display previous questions and answers |
+| quiz | Generate a topic-based quiz |
+| quit | Exit the application |
+
+## 2. Prompt Engineering
+
+**File:** `prompts.py`
+
+### Description
+
+Contains reusable system instructions that define the chatbot's response behaviour.
+
+### Objectives
+
+- Provide simple and understandable answers.
+- Reduce unsupported answers.
+- Instruct the model to acknowledge missing knowledge.
+- Support quiz generation.
+
+Keeping prompts separate from application logic makes them easier to maintain and improve.
+
+## 3. Retrieval-Augmented Generation (RAG)
+
+**File:** `Rag.py`
+
+### Description
+
+A document-based question-answering application that retrieves relevant information from locally stored TXT documents and uses an LLM to generate answers.
+
+### RAG Pipeline
+
+1. Document Loading: Reads TXT files from the `files/` directory.
+2. Text Splitting: Divides documents into smaller chunks using LangChain's CharacterTextSplitter.
+3. Vector Storage: Stores document chunks in ChromaDB.
+4. Embedding Generation: ChromaDB generates embeddings using its configured embedding function.
+5. Retrieval: Finds relevant chunks using semantic similarity search.
+6. Context Preparation: Combines retrieved chunks into context.
+7. Answer Generation: Sends the context and user question to Groq's LLM.
+8. Response: Generates answers based on retrieved information.
+
+### Technologies
+
+- Python
+- LangChain Text Splitters
+- ChromaDB
+- Groq API
+- OpenAI Python SDK
+- Python-dotenv
+
+### Key Features
+
+- Loads multiple TXT documents.
+- Splits large documents into smaller chunks.
+- Stores document content and metadata.
+- Performs semantic retrieval.
+- Uses retrieved context for answer generation.
+- Instructs the LLM to avoid unsupported answers.
+
+### Current Limitations
+
+- Uses an in-memory ChromaDB client.
+- Does not explicitly configure the cosine distance metric.
+- Source metadata needs to preserve actual filenames.
+- Retrieval and answer quality need systematic evaluation.
+- Does not yet implement a dedicated reranking stage.
+
+## 4. Documentation
+
+**File:** `Documentation.txt`
+
+Contains explanations of the project implementation, execution instructions, API configuration, and application workflow.
+
+## 5. Git Configuration
+
+**File:** `.gitignore`
+
+Excludes sensitive and unnecessary files, including:
+
+- `.env`
+- `__pycache__/`
+- `*.pyc`
+- `.venv/`
+- `venv/`
+- `env/`
+
+API keys must never be committed to the repository.
+
+## Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/gamidivijayadattukumar3647-ctrl/SkillMe-Internship-GenAI.git
+
+cd SkillMe-Internship-GenAI
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install openai python-dotenv chromadb langchain-text-splitters
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```text
+GROQ_API_KEY=your_actual_groq_api_key
+```
+
+Never share your actual API key.
+
+### Step 5: Run the Chatbot
+
+```bash
 python ChatbotCreation.py
+```
 
-The value shown above is a placeholder, not a working key. Keep your real API key private. The script reads the environment variable; it does not automatically load a .env file.
+### Step 6: Run the RAG Application
+
+Place your TXT documents inside the `files/` directory.
+
+Then execute:
+
+```bash
+python Rag.py
+```
+
+## Learning Outcomes
+
+Through these projects, the following concepts are explored:
+
+- Large Language Models (LLMs)
+- Prompt Engineering
+- API Integration
+- Environment Variable Management
+- Document Ingestion
+- Text Chunking
+- Embeddings
+- Vector Databases
+- Semantic Search
+- Retrieval-Augmented Generation
+- Context-Grounded Answer Generation
+
+## Future Improvements
+
+- Implement persistent ChromaDB storage.
+- Experiment with embedding models.
+- Configure and evaluate cosine similarity.
+- Improve chunking strategies.
+- Add metadata filtering.
+- Implement hybrid search and reranking.
+- Evaluate retrieval performance.
+- Build a Streamlit user interface.
+- Improve error handling and testing.
+
+## Author
+
+**Vijaya Dattu Kumar**
+
+GitHub: https://github.com/gamidivijayadattukumar3647-ctrl
+
+LinkedIn: https://linkedin.com/in/vijaya-dattu-kumar-gamidi-8a5ba8376
+
+---
+
+*Developed as part of the SkillMe Generative AI Internship, focusing on practical implementation and understanding of Generative AI technologies.*
